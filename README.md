@@ -1,49 +1,55 @@
 # Social Media Backend
 
-A backend project built with **Go**, focused on learning backend engineering through progressively building a social media API.
-
-The goal is to start with a simple REST API and gradually evolve it into a scalable backend system while exploring Go, databases, concurrency, distributed systems, and deployment.
+A social media REST API built with **Go** as a learning project. The goal is to progressively explore backend engineering, databases, concurrency, distributed systems, and deployment.
 
 ## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Go | Backend language |
-| `net/http` | HTTP server and REST API |
-| PostgreSQL | Database (planned) |
-| Docker | Containerization (planned) |
-| Redis | Caching (planned) |
+- **Go** – Backend language
+- **net/http** – HTTP server
+- **PostgreSQL** – Database (planned)
+- **Docker** – Containerization (planned)
+- **Redis** – Caching (planned)
 
 ## Roadmap
 
-The project is being developed incrementally. The following checklist tracks planned features and completed work.
-
 ### 1. Core REST API
-- [x] Initialize Go project
-- [x] Set up project structure
-- [x] Create user model
+- [x] Initialize project and structure
 - [x] Implement basic user endpoints
 - [x] Separate handler, service, and store layers
-- [x] Implement PATCH endpoint for users
+- [x] Implement PATCH for users
 - [ ] Add request validation
-- [ ] Complete CRUD operations for users
-- [ ] Implement CRUD operations for posts
+- [ ] Complete user and post CRUD
 - [ ] Establish user-post relationships
 
-### 2. Database Integration
-- [ ] Integrate PostgreSQL
-- [ ] Design database schema
-- [ ] Implement database operations
-- [ ] Handle relationships and foreign keys
-- [ ] Add database migrations
+### 2. Database & Authentication
+- [ ] Integrate PostgreSQL and migrations
+- [ ] Design database schema and relationships
+- [ ] Implement registration and login
+- [ ] Add password hashing and JWT authentication
+- [ ] Implement authorization middleware
 
-### 3. Authentication & Authorization
-- [ ] Implement user registration and login
-- [ ] Add password hashing
-- [ ] Implement JWT authentication
-- [ ] Create authentication middleware
-- [ ] Implement authorization and access control
-
-### 4. Social Media Features
+### 3. Social Media Features
 - [ ] User profiles
-- [ ] Create and
+- [ ] Comments and likes
+- [ ] Follow/unfollow users
+- [ ] Pagination, filtering, and search
+
+### 4. Backend Engineering
+- [ ] Improve error handling and logging
+- [ ] Add unit and integration tests
+- [ ] Explore Go concurrency
+- [ ] Implement Redis caching
+- [ ] Add background workers and message queues
+
+### 5. Deployment & Distributed Systems
+- [ ] Dockerize application
+- [ ] Set up Docker Compose and CI/CD
+- [ ] Deploy application
+- [ ] Add monitoring and observability
+- [ ] Explore Kubernetes and gRPC
+- [ ] Learn database scaling, replication, and load balancing
+- [ ] Explore consistency, fault tolerance, and microservices
+
+## Goal
+
+Build incrementally, focusing not just on implementing features but understanding the concepts, design decisions, and trade-offs behind production-ready backend systems.
