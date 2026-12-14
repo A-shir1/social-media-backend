@@ -10,13 +10,16 @@ import (
 )
 
 func main() {
-	UserStore := store.NewUserStore()
+	userStore := store.NewUserStore()
+	postStore := store.NewPostStore()
 
-	UserService := service.NewUserService(UserStore)
+	userService := service.NewUserService(userStore)
+	postService := service.NewPostService(postStore)
 
-	userHandler := handlers.NewUserHandler(UserService)
+	userHandler := handlers.NewUserHandler(userService)
+	postHandler := handlers.NewPostHandler(postService)
 
-	server := api.NewAPIServer(":8080", userHandler)
+	server := api.NewAPIServer(":8080", userHandler, postHandler)
 
 	log.Printf("Listening at address: %s", server.ListenAddr)
 	if err := server.Run(); err != nil {
