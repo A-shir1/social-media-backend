@@ -32,8 +32,8 @@ func (serv *UserService) CreateNewUser(req models.CreateUserRequest) (models.Use
 	return serv.store.Create(newUser)
 }
 
-func (serv *UserService) UpdateUser(req models.UpdateUserRequest, id string) (*models.User, error) {
-	user, err := serv.store.GetByID(id)
+func (serv *UserService) UpdateUser(req models.UpdateUserRequest, userId string) (*models.User, error) {
+	user, err := serv.store.GetByID(userId)
 	if err != nil {
 		return nil, err
 	}
@@ -41,6 +41,11 @@ func (serv *UserService) UpdateUser(req models.UpdateUserRequest, id string) (*m
 	return serv.store.Update(user, req)
 }
 
-func (serv *UserService) DeleteUser(targetId string) error {
-	return serv.store.Delete(targetId)
+func (serv *UserService) DeleteUser(userId string) error {
+	_, err := serv.store.GetByID(userId)
+	if err != nil {
+		return err
+	}
+
+	return serv.store.Delete(userId)
 }

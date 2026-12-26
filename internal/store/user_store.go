@@ -28,7 +28,7 @@ func (store *UserStore) GetAll() ([]models.User, error) {
 }
 
 func (store *UserStore) GetByID(id string) (*models.User, error) {
-	for i := range store.users {
+	for i := 0; i < len(store.users); i++ {
 		if store.users[i].ID == id {
 			return &store.users[i], nil
 		}
@@ -57,16 +57,12 @@ func (store *UserStore) Update(user *models.User, req models.UpdateUserRequest) 
 }
 
 func (store *UserStore) Delete(id string) error {
-	deleteInd := -1
+	var deleteInd int
 	for ind, user := range store.users {
 		if user.ID == id {
 			deleteInd = ind
 			break
 		}
-	}
-
-	if deleteInd == -1 {
-		return fmt.Errorf("User does not exist")
 	}
 
 	store.users = slices.Delete(store.users, deleteInd, deleteInd+1)

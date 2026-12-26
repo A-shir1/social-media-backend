@@ -31,6 +31,13 @@ func (s *APIServer) RegisterRoutes(userHandler *handlers.UserHandler, postHandle
 	s.Router.HandleFunc("GET /users", userHandler.HandleGetAllUsers)
 	s.Router.HandleFunc("POST /users", userHandler.HandleCreateUser)
 	s.Router.HandleFunc("GET /users/{id}", userHandler.HandleGetUser)
-	s.Router.HandleFunc("PATCH /users/{id}", userHandler.HandlePatchUser)
+	s.Router.HandleFunc("PATCH /users/{id}", userHandler.HandleUpdateUser)
 	s.Router.HandleFunc("DELETE /users/{id}", userHandler.HandleDeleteUser)
+
+	// POST ROUTES
+	s.Router.HandleFunc("GET /posts", postHandler.HandleGetAllPosts)
+	s.Router.HandleFunc("POST /posts", postHandler.HandleCreatePost)
+	s.Router.HandleFunc("GET /posts/{id}", postHandler.HandleGetPost)
+	s.Router.HandleFunc("PATCH /posts/{id}", postHandler.HandleUpdatePost)
+	s.Router.HandleFunc("DELETE /posts/{id}", postHandler.HandleDeletePost)
 }
