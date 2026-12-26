@@ -40,4 +40,7 @@ func (s *APIServer) RegisterRoutes(userHandler *handlers.UserHandler, postHandle
 	s.Router.HandleFunc("GET /posts/{id}", postHandler.HandleGetPost)
 	s.Router.HandleFunc("PATCH /posts/{id}", postHandler.HandleUpdatePost)
 	s.Router.HandleFunc("DELETE /posts/{id}", postHandler.HandleDeletePost)
+
+	// NESTED ROUTE
+	s.Router.HandleFunc("GET /users/{id}/posts", postHandler.HandleGetPostByUser)
 }

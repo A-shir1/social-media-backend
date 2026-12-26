@@ -14,7 +14,7 @@ func main() {
 	postStore := store.NewPostStore()
 
 	userService := service.NewUserService(userStore)
-	postService := service.NewPostService(postStore)
+	postService := service.NewPostService(userStore, postStore)
 
 	userHandler := handlers.NewUserHandler(userService)
 	postHandler := handlers.NewPostHandler(postService)

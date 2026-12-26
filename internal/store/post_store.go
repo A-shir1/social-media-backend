@@ -20,6 +20,7 @@ func NewPostStore() *PostStore {
 		posts: []models.Post{
 			{
 				ID:        "345",
+				UserId:    "123",
 				Title:     "First post",
 				Content:   "This is the first post from Mohammad Ashir",
 				CreatedAt: time.Now(),
@@ -27,6 +28,7 @@ func NewPostStore() *PostStore {
 			},
 			{
 				ID:        "346",
+				UserId:    "124",
 				Title:     "Watching this!",
 				Content:   "This is the first post from Asjad Akhtar",
 				CreatedAt: time.Now(),
@@ -50,13 +52,24 @@ func (store *PostStore) GetByID(id string) (*models.Post, error) {
 	return nil, fmt.Errorf("Post not found")
 }
 
-func (store *PostStore) Create(post models.Post) (models.Post, error) {
+func (store *PostStore) GetByUserID(userId string) ([]models.Post, error) {
+	var postsByUser []models.Post
+	for _, post := range store.posts {
+		if post.UserId == userId {
+			postsByUser = append(postsByUser, post)
+		}
+	}
+
+	return postsByUser, nil
+}
+
+func (store *PostStore) Create(post models.Post) (*models.Post, error) {
 	post.ID = strconv.Itoa(store.postIdNum)
 	store.postIdNum++
 	post.CreatedAt = time.Now()
 	post.UpdatedAt = time.Now()
 	store.posts = append(store.posts, post)
-	return post, nil
+	return &post, nil
 }
 
 func (store *PostStore) Update(post *models.Post, req models.UpdatePostRequest) (*models.Post, error) {
