@@ -6,46 +6,58 @@ import (
 )
 
 type PostService struct {
-	store *store.PostStore
+	postStore *store.PostStore
+	userStore *store.UserStore
 }
 
-func NewPostService(store *store.PostStore) *PostService {
+func NewPostService(userStore *store.UserStore, postStore *store.PostStore) *PostService {
 	return &PostService{
-		store: store,
+		postStore: postStore,
+		userStore: userStore,
 	}
 }
 
 func (serv *PostService) FetchAllPosts() ([]models.Post, error) {
-	return serv.store.GetAll()
+	return serv.postStore.GetAll()
 }
 
 func (serv *PostService) FetchPost(id string) (*models.Post, error) {
-	return serv.store.GetByID(id)
+	return serv.postStore.GetByID(id)
 }
 
-func (serv *PostService) CreateNewPost(req models.CreatePostRequest) (models.Post, error) {
-	post := models.Post{
-		Title:   req.Title,
-		Content: req.Content,
-	}
-
-	return serv.store.Create(post)
-}
-
-func (serv *PostService) UpdatePost(postId string, req models.UpdatePostRequest) (*models.Post, error) {
-	post, err := serv.store.GetByID(postId)
+func (serv *PostService) FetchPostByUser(userId string) ([]models.Post, error) {
+	_, err := serv.userStore.GetByID(userId)
 	if err != nil {
 		return nil, err
 	}
 
-	return serv.store.Update(post, req)
+	return serv.postStore.GetByUserID(userId)
+}
+
+func (serv *PostService) CreateNewPost(req models.CreatePostRequest) (*models.Post, error) {
+	post := models.Post{
+		UserId:  req.UserId,
+		Title:   req.Title,
+		Content: req.Content,
+	}
+
+	return serv.postStore.Create(post)
+}
+
+func (serv *PostService) UpdatePost(postId string, req models.UpdatePostRequest) (*models.Post, error) {
+	post, err := serv.postStore.GetByID(postId)
+	if err != nil {
+		return nil, err
+	}
+
+	return serv.postStore.Update(post, req)
 }
 
 func (serv *PostService) DeletePost(postId string) error {
-	_, err := serv.store.GetByID(postId)
+	_, err := serv.postStore.GetByID(postId)
 	if err != nil {
 		return err
 	}
 
-	return serv.store.Delete(postId)
+	return serv.postStore.Delete(postId)
 }

@@ -48,6 +48,21 @@ func (h *PostHandler) HandleGetPost(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func (h *PostHandler) HandleGetPostByUser(w http.ResponseWriter, r *http.Request) {
+	userId := r.PathValue("id")
+	posts, err := h.service.FetchPostByUser(userId)
+	if err != nil {
+		http.Error(w, fmt.Sprintf("Unable to fetch posts by user %s: %v", userId, err), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(posts); err != nil {
+		http.Error(w, fmt.Sprintf("Unable to Encode response post: %v", err), http.StatusInternalServerError)
+		return
+	}
+}
+
 func (h *PostHandler) HandleCreatePost(w http.ResponseWriter, r *http.Request) {
 	var req models.CreatePostRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
