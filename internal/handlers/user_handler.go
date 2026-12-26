@@ -66,7 +66,7 @@ func (h *UserHandler) HandleCreateUser(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(newUser)
 }
 
-func (h *UserHandler) HandlePatchUser(w http.ResponseWriter, r *http.Request) {
+func (h *UserHandler) HandleUpdateUser(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	var req models.UpdateUserRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -86,8 +86,8 @@ func (h *UserHandler) HandlePatchUser(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *UserHandler) HandleDeleteUser(w http.ResponseWriter, r *http.Request) {
-	targetId := r.PathValue("id")
-	if err := h.service.DeleteUser(targetId); err != nil {
+	userId := r.PathValue("id")
+	if err := h.service.DeleteUser(userId); err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
@@ -96,6 +96,6 @@ func (h *UserHandler) HandleDeleteUser(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
 	json.NewEncoder(w).Encode(map[string]string{
 		"status":  "deleted",
-		"user_id": targetId,
+		"user_id": userId,
 	})
 }
